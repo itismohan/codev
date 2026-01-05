@@ -27,7 +27,7 @@ curl -X GET "http://localhost:8080/greet?name=Manus"
 ### Example Response
 
 ```
-Hello, Manus!
+Hello, ROWDY!
 ```
 
 ---
