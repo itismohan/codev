@@ -1,0 +1,29 @@
+{
+  "name": "CoDevTestGenerator",
+  "description": "An agentic framework for generating unit tests, component tests, contract tests, and API documentation for Spring Boot projects. It is powered by a multi-agent system (CoDevUnitAgent, CoDevContractAgent, etc.) and managed by a central Orchestrator.",
+  "tools": [
+    {
+      "name": "generate_code",
+      "description": "Generates a specific code artifact (test or documentation) for a given Spring Boot class by calling the central Orchestrator API.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "targetClassName": {
+            "type": "string",
+            "description": "The fully qualified class name (e.g., com.codev.controller.GreetingController) for which to generate the artifact."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["UNIT_TEST", "COMPONENT_TEST", "CONTRACT_TEST", "API_DOC"],
+            "description": "The type of artifact to generate. This determines which specialized CoDevAgent the Orchestrator will use."
+          },
+          "context": {
+            "type": "string",
+            "description": "Optional specific instructions or context for the AI agent (e.g., 'Focus on the error handling case', 'Generate a contract for the /greet endpoint with a 'name' parameter')."
+          }
+        },
+        "required": ["targetClassName", "type"]
+      }
+    }
+  ]
+}
