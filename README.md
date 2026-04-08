@@ -1,4 +1,4 @@
-# Agentic Test Generation Framework for Spring Boot (Multi-Agent Architecture)
+# P.A.C.T: Platform for API, Contracts & Testing
 
 This project has been refactored into a robust, modular **Multi-Agent System** for Spring Boot/Gradle applications. It leverages the principles of the **Model Context Protocol (MCP)** to specialize agents for distinct tasks: **Unit Tests**, **Component/Integration Tests**, **Contract Tests**, and **API Documentation**.
 
@@ -6,31 +6,17 @@ The framework is structured as a standalone Spring Boot service that can be inte
 
 ## 1. Core Technologies and Multi-Agent Structure
 
-The system is managed by a central **CoDevOrchestrator** which routes requests to specialized **CoDev Agents**.
+The system is managed by a central **PactOrchestrator** which routes requests to specialized **Pact Agents**.
 
 | Agent Name | Specialization | Core Responsibility | MCP Context Focus |
 | :--- | :--- | :--- | :--- |
-| **\`CoDevOrchestrator\`** | Router / Manager | Routes requests to the correct specialized agent based on the \`GenerationType\`. | Workflow and Response Assembly. |
-| **\`CoDevUnitAgent\`** | Unit Test Generator | Generates isolated JUnit 5 tests using Mockito. | Source Code of a single class. |
-| **\`CoDevComponentAgent\`** | Component Test Generator | Generates Spring Boot integration tests using MockMvc. | Application Configuration and Controller Code. |
-| **\`CoDevContractAgent\`** | Contract Test Generator | Generates Groovy contracts for Spring Cloud Contract. | API Specification (paths, methods, request/response). |
-| **\`CoDevReadmeAgent\`** | Documentation Agent | Generates API documentation in Markdown, tailored for **readme.io's MCP Servers**. | API Endpoints and Functional Description. |
+| **\`PactOrchestrator\`** | Router / Manager | Routes requests to the correct specialized agent based on the \`GenerationType\`. | Workflow and Response Assembly. |
+| **\`PactUnitAgent\`** | Unit Test Generator | Generates isolated JUnit 5 tests using Mockito. | Source Code of a single class. |
+| **\`PactComponentAgent\`** | Component Test Generator | Generates Spring Boot integration tests using MockMvc. | Application Configuration and Controller Code. |
+| **\`PactContractAgent\`** | Contract Test Generator | Generates Groovy contracts for Spring Cloud Contract. | API Specification (paths, methods, request/response). |
+| **\`PactReadmeAgent\`** | Documentation Agent | Generates API documentation in Markdown, tailored for **readme.io's MCP Servers**. | API Endpoints and Functional Description. |
 
-## 2. Project Structure
-
-The key components of the agent framework are:
-
-| Path | Description |
-| :--- | :--- |
-| \`src/main/java/.../service/CoDevOrchestratorImpl.java\` | The central router that delegates tasks to specialized agents. |
-| \`src/main/java/.../service/CoDev*Agent.java\` | The dedicated, specialized agents for each generation task. |
-| \`src/main/java/.../util/CodeGenerationUtil.java\` | Utility for reading source code and saving generated artifacts. |
-| \`src/main/resources/prompts/\` | Contains the prompt templates (\`.st\` files) that guide the AI for each agent's task. |
-| \`src/test/java/...\` | Contains sample generated tests (Unit, Component) and the \`BaseTestClass\` for contracts. |
-| \`src/test/resources/contracts/\` | Location for generated Groovy contract files for Spring Cloud Contract. |
-| \`docs/\` | Contains the IDE integration guide and the multi-agent design document. |
-
-## 3. Usage and Integration
+## 2. Usage and Integration
 
 The agent service exposes a single REST endpoint for all generation tasks:
 
@@ -40,7 +26,7 @@ The request body is a JSON object of type \`GenerationRequest\`:
 
 \`\`\`json
 {
-  "targetClassName": "com.codev.controller.GreetingController",
+  "targetClassName": "com.pact.controller.GreetingController",
   "type": "UNIT_TEST", // or COMPONENT_TEST, CONTRACT_TEST, API_DOC
   "context": "Any specific instructions for the AI agent."
 }
@@ -50,7 +36,7 @@ The response will contain the generated code and the suggested file path for sav
 
 For detailed instructions on integrating this service with your IDE, please refer to the [IDE Integration Guide](docs/IDE_INTEGRATION_GUIDE.md).
 
-## 4. Setting up Spring AI (MCP)
+## 3. Setting up Spring AI (MCP)
 
 This framework relies on a configured Spring AI \`ChatClient\`. You must provide your API key for the underlying LLM (e.g., OpenAI, Gemini, etc.) in \`src/main/resources/application.properties\`:
 
@@ -61,9 +47,9 @@ spring.ai.openai.api-key=YOUR_OPENAI_API_KEY
 # spring.ai.openai.base-url=http://your-mcp-server-url/v1
 \`\`\`
 
-## 5. Contract Testing with Spring Cloud Contract
+## 4. Contract Testing with Spring Cloud Contract
 
-The framework is pre-configured to use Spring Cloud Contract. When the \`CoDevContractAgent\` generates a contract file (e.g., \`src/test/resources/contracts/...\`), you can run the build to generate the corresponding test stubs:
+The framework is pre-configured to use Spring Cloud Contract. When the \`PactContractAgent\` generates a contract file (e.g., \`src/test/resources/contracts/...\`), you can run the build to generate the corresponding test stubs:
 
 \`\`\`bash
 ./gradlew build
